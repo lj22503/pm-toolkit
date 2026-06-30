@@ -1,0 +1,15 @@
+{
+  "name": "pm-toolkit",
+  "description": "PM AI Toolkit — 8-phase product lifecycle with auto phase detection, iron-law gates, and skills from pm-skills/gstack/superpowers",
+  "owner": {
+    "name": "lj225"
+  },
+  "plugins": [
+    {
+      "name": "pm-toolkit",
+      "description": "PM AI Toolkit — 8-phase product lifecycle orchestration",
+      "version": "1.0.0",
+      "source": "./"
+    }
+  ]
+}

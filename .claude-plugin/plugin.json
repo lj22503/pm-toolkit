@@ -1,0 +1,20 @@
+{
+  "name": "pm-toolkit",
+  "version": "1.0.0",
+  "description": "PM AI Toolkit — 8-phase product lifecycle with auto phase detection, iron-law gates, and skills from pm-skills/gstack/superpowers.",
+  "author": {
+    "name": "lj225"
+  },
+  "keywords": [
+    "product-management",
+    "pm-skills",
+    "phase-detection",
+    "iron-law",
+    "discovery",
+    "planning",
+    "design",
+    "development",
+    "retro"
+  ],
+  "license": "MIT"
+}

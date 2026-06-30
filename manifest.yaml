@@ -1,0 +1,483 @@
+# manifest.yaml — PM Toolkit 技能路由表
+# 三层整合：pm-skills（领域知识） + gastack（执行层） + superpowers（纪律层）
+
+skills:
+
+  # ═══ PHASE 1: Discover ═══
+  - name: discover-brainstorm
+    phase: discover
+    triggers:
+      - 发现
+      - 新机会
+      - 产品发现
+      - 头脑风暴
+      - 构思
+      - 值得做吗
+      - discover
+    description: "完整产品发现周期 — 机会识别、用户确认、市场判断"
+    source: pm-toolkit
+    gate_required: brainstorming
+
+  - name: opportunity-solution-tree
+    phase: discover
+    triggers:
+      - OST
+      - 机会树
+      - opportunity solution tree
+    description: "机会-解决方案树，结构化发现工作"
+    source: pm-skills
+
+  - name: interview
+    phase: discover
+    triggers:
+      - 用户访谈
+      - interview
+      - 访谈脚本
+    description: "用户访谈，发现需求和痛点"
+    source: pm-skills
+
+  - name: triage-requests
+    phase: discover
+    triggers:
+      - 功能排序
+      - triage
+      - 请求分类
+    description: "功能请求优先级排序"
+    source: pm-skills
+
+  - name: swot-analysis
+    phase: discover
+    triggers:
+      - SWOT
+      - 战略分析
+      - swot
+    description: "SWOT 分析 — 战略评估"
+    source: pm-skills
+
+  - name: office-hours
+    phase: discover
+    triggers:
+      - 不知道怎么做
+      - 方向不清
+      - 困惑
+      - office hours
+    description: "PM 困惑时 — 问方向、问优先级、问该做什么"
+    source: gastack
+
+  - name: benchmark
+    phase: discover
+    triggers:
+      - 对比
+      - benchmark
+      - 竞品分析
+    description: "对标分析 — 和行业标杆对比"
+    source: gastack
+
+  # ═══ PHASE 2: Plan ═══
+  - name: create-prd
+    phase: plan
+    triggers:
+      - PRD
+      - 写PRD
+      - 需求文档
+      - 产品需求
+    description: "创建完整产品需求文档，8部分模板"
+    source: pm-skills
+    gate_required: brainstorming
+
+  - name: user-stories
+    phase: plan
+    triggers:
+      - 用户故事
+      - backlog
+      - user story
+      - job story
+    description: "分解为 backlog — User Story / Job Story"
+    source: pm-skills
+
+  - name: prioritization-frameworks
+    phase: plan
+    triggers:
+      - 优先级
+      - RICE
+      - MoSCoW
+      - Kano
+      - 排序
+    description: "优先级框架 — RICE/MoSCoW/Kano/Opportunity Score"
+    source: pm-skills
+
+  - name: pre-mortem
+    phase: plan
+    triggers:
+      - 事前验尸
+      - pre-mortem
+      - 风险分析
+    description: "发布前风险分析 — Tigers/Paper Tigers/Elephants"
+    source: pm-skills
+
+  - name: strategy-red-team
+    phase: plan
+    triggers:
+      - 红队
+      - red team
+      - 攻击假设
+    description: "PRD 红队攻击 — 攻击承重假设"
+    source: pm-skills
+
+  - name: analyze-feature-requests
+    phase: plan
+    triggers:
+      - 功能请求分析
+      - feature request
+      - 请求综合
+    description: "分析和综合功能请求，识别模式"
+    source: pm-skills
+
+  - name: business-model
+    phase: plan
+    triggers:
+      - business model
+      - 商业画布
+      - BMC
+    description: "商业画布 — 9个构建块"
+    source: pm-skills
+
+  - name: autoplan
+    phase: plan
+    triggers:
+      - 制定计划
+      - 做计划
+      - plan this
+      - 规划
+    description: "自动生成实施计划 — 分解任务、排序、估算"
+    source: gastack
+
+  - name: plan-ceo-review
+    phase: plan
+    triggers:
+      - 战略评审
+      - plan-ceo
+      - 产品方向
+    description: "CEO 视角评审计划 — 战略一致性、市场机会、资源评估"
+    source: gastack
+
+  # ═══ PHASE 3: Design ═══
+  - name: brainstorming
+    phase: design
+    triggers:
+      - 开始任何项目
+      - design review
+      - creative work
+      - 设计审查
+      - 头脑风暴
+    description: "设计前奏 — 9步检查清单，书面批准后进开发"
+    source: superpowers
+    gate_required: brainstorming
+
+  - name: writing-plans
+    phase: design
+    triggers:
+      - 写实现计划
+      - implementation plan
+      - 拆解任务
+    description: "批准设计后 → 拆解成 2-5 分钟步骤"
+    source: superpowers
+    gate_required: writing-plans
+
+  - name: spec
+    phase: design
+    triggers:
+      - spec
+      - 规格
+      - 设计规格
+    description: "生成完整规格文档 — 结构化描述功能、行为、边界"
+    source: gastack
+
+  - name: plan-eng-review
+    phase: design
+    triggers:
+      - 技术评审
+      - plan-eng
+      - 架构设计
+    description: "工程师视角评审设计 — 技术可行性、风险、依赖"
+    source: gastack
+
+  - name: plan-design-review
+    phase: design
+    triggers:
+      - 设计评审
+      - plan-design
+      - 交互设计
+    description: "设计视角评审 — UX一致性、视觉规范、可访问性"
+    source: gastack
+
+  # ═══ PHASE 4: Develop ═══
+  - name: tdd
+    phase: develop
+    triggers:
+      - TDD
+      - 先写测试
+      - test driven
+    description: "RED → GREEN → REFACTOR，铁律：无测试不写代码"
+    source: superpowers
+    gate_required: tdd
+
+  - name: investigate
+    phase: develop
+    triggers:
+      - debug this
+      - fix this bug
+      - 根因分析
+      - why is this broken
+    description: "系统性调试 — 根因调查优先于修复"
+    source: gastack
+    gate_required: investigate
+
+  - name: systematic-debugging
+    phase: develop
+    triggers:
+      - 调试
+      - 排查问题
+      - systematic debug
+    description: "系统化调试 — 假设-验证-确认循环"
+    source: superpowers
+
+  - name: subagent-driven-development
+    phase: develop
+    triggers:
+      - 并行开发
+      - 多任务
+      - subagent
+    description: "子 Agent 驱动开发 — 并行任务分解与执行"
+    source: superpowers
+
+  - name: executing-plans
+    phase: develop
+    triggers:
+      - 执行计划
+      - executing plans
+    description: "执行计划 — 按步骤推进，验证每步完成"
+    source: superpowers
+
+  - name: writing-skills
+    phase: develop
+    triggers:
+      - 写 skill
+      - 创建 skill
+      - writing skills
+    description: "编写新 skill — 格式规范、触发词设计、指令结构"
+    source: superpowers
+
+  - name: careful
+    phase: develop
+    triggers:
+      - 仔细检查
+      - 小心
+      - careful
+    description: "仔细模式 — 慢速仔细检查，适合高风险改动"
+    source: gastack
+
+  - name: using-git-worktrees
+    phase: develop
+    triggers:
+      - worktree
+      - 分支
+      - git 分支
+    description: "Git Worktree 管理 — 并行多分支工作"
+    source: superpowers
+
+  # ═══ PHASE 5: Code Review ═══
+  - name: verification-before-completion
+    phase: code-review
+    triggers:
+      - 声称完成
+      - verification
+      - Evidence before claims
+    description: "Evidence before claims — 声称完成前必须验证"
+    source: superpowers
+    gate_required: verification-before-completion
+
+  - name: review
+    phase: code-review
+    triggers:
+      - review
+      - 代码审查
+      - PR 审查
+    description: "代码审查 — 质量检查、最佳实践、安全问题"
+    source: gastack
+
+  - name: receiving-code-review
+    phase: code-review
+    triggers:
+      - 接收审查
+      - 收到 review
+      - receiving code review
+    description: "接收代码审查 — 回应意见、解释决策、修改代码"
+    source: superpowers
+
+  - name: requesting-code-review
+    phase: code-review
+    triggers:
+      - 请求审查
+      - requesting code review
+    description: "请求代码审查 — 准备 PR、选择审查者、跟进反馈"
+    source: superpowers
+
+  - name: codex
+    phase: code-review
+    triggers:
+      - codex
+      - AI 审查
+    description: "Codex AI 审查 — 独立 AI 视角的代码审查"
+    source: gastack
+
+  # ═══ PHASE 6: QA ═══
+  - name: qa
+    phase: qa
+    triggers:
+      - QA
+      - 测试
+      - qa
+    description: "QA 测试 — 验证功能正确性、边界条件、性能"
+    source: gastack
+
+  - name: metrics-dashboard
+    phase: qa
+    triggers:
+      - setup-metrics
+      - 指标设计
+      - 仪表盘
+    description: "指标仪表盘设计 — 北极星/输入/健康指标"
+    source: pm-skills
+
+  - name: guard
+    phase: qa
+    triggers:
+      - guard
+      - 安全检查
+    description: "安全 guard — 检查敏感信息、凭证、配置泄露"
+    source: gastack
+
+  - name: health
+    phase: qa
+    triggers:
+      - health
+      - 健康检查
+    description: "项目健康检查 — 依赖完整性、配置有效性、文档覆盖率"
+    source: gastack
+
+  # ship-check: uses /ship-check from pm-skills/pm-ai-shipping/commands/
+  # No local SKILL.md needed — invoked as command, not skill
+
+  # ═══ PHASE 7: Ship ═══
+  - name: gtm-strategy
+    phase: ship
+    triggers:
+      - GTM
+      - go-to-market
+      - 发版
+    description: "GTM 策略 — 渠道、信息、指标、发布时间线"
+    source: pm-skills
+
+  - name: ship
+    phase: ship
+    triggers:
+      - ship it
+      - 发版
+      - deploy
+      - 发布
+    description: "发版 workflow — 测试→审查→版本→CHANGELOG→PR"
+    source: gastack
+
+  - name: document-generate
+    phase: ship
+    triggers:
+      - 写文档
+      - 文档生成
+      - document
+    description: "自动生成文档 — README、API docs、架构文档"
+    source: gastack
+
+  - name: freeze
+    phase: ship
+    triggers:
+      - freeze
+      - 冻结
+    description: "代码冻结 — 锁定主干，准备发布"
+    source: gastack
+
+  - name: land-and-deploy
+    phase: ship
+    triggers:
+      - land
+      - deploy
+      - 部署
+    description: "落地并部署 — 合并 PR 到主干并触发部署"
+    source: gastack
+
+  # battlecard: not yet implemented — remove from manifest until SKILL.md exists
+
+  # ═══ PHASE 8: Retro ═══
+  - name: retro
+    phase: retro
+    triggers:
+      - retro
+      - 回顾
+      - 复盘
+      - sprint
+    description: "Sprint 回顾 — Start/Stop/Continue 或 4Ls 格式"
+    source: pm-skills
+
+  - name: learn
+    phase: retro
+    triggers:
+      - learn
+      - 学习
+      - 学到了
+    description: "学习记录 — 记录本次经验，供后续参考"
+    source: gastack
+
+  - name: finishing-a-development-branch
+    phase: retro
+    triggers:
+      - 完成分支
+      - finishing branch
+    description: "完成开发分支 — 收尾、清理、合并所有工作"
+    source: superpowers
+
+  # ═══ META ═══
+  - name: context-save
+    phase: meta
+    triggers:
+      - 保存上下文
+      - context save
+      - 保存状态
+    description: "保存当前上下文 — 快照供后续恢复"
+    source: gastack
+
+  - name: context-restore
+    phase: meta
+    triggers:
+      - 恢复上下文
+      - context restore
+      - 恢复状态
+    description: "恢复上下文 — 从快照恢复工作状态"
+    source: gastack
+
+  - name: using-superpowers
+    phase: meta
+    triggers:
+      - superpowers
+      - 如何使用
+    description: "Superpowers 使用指南 — 技能系统说明"
+    source: superpowers
+
+  - name: dispatching-parallel-agents
+    phase: meta
+    triggers:
+      - 并行 agent
+      - parallel agents
+    description: "并行 Agent 分派 — 多 Agent 同时执行不同任务"
+    source: superpowers
+
+default_skill: discover-brainstorm

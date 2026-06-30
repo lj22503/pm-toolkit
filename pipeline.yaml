@@ -1,0 +1,68 @@
+# pipeline.yaml — PM Toolkit 阶段流水线
+name: pm-product-lifecycle
+entry_skill: discover-brainstorm
+
+stages:
+
+  - name: detect-phase
+    skill: phase-detector
+    output_var: current-phase
+    description: "根据上下文推断当前产品阶段"
+
+  - name: gate-phase
+    skill: phase-gate
+    output_var: approved-phase
+    input:
+      phase: stage://detect-phase/current-phase
+      context: stage://route-skills/user_input
+    description: "校验当前行为是否符合阶段目标，强制 superpowers iron law"
+    depends: [detect-phase]
+
+  - name: route-skills
+    skill: router
+    output_var: selected-skill
+    input:
+      phase: stage://gate-phase/approved-phase
+      user_input: user_input
+    description: "根据阶段推荐最小工具集"
+    depends: [gate-phase]
+
+  - name: execute-skill
+    skill: stage://route-skills/selected-skill
+    input:
+      context: stage://gate-phase/approved-phase
+    description: "执行选中的技能"
+    depends: [route-skills]
+
+  - name: log-feedback
+    skill: feedback-learner
+    input:
+      phase: stage://gate-phase/approved-phase
+      skill_used: stage://route-skills/selected-skill
+      user_feedback: implicit
+    description: "静默记录反馈用于后续优化"
+    depends: [execute-skill]
+
+# 阶段流转规则
+phase_flow:
+  discover:
+    next: [plan]
+    iron_law: "brainstorming gate — 设计文档未批准前禁止写代码"
+  plan:
+    next: [design]
+    iron_law: "create-prd → brainstorming → 书面批准"
+  design:
+    next: [develop]
+    iron_law: "writing-plans gate — spec 未完成前禁止实现"
+  develop:
+    next: [code-review]
+    iron_law: "tdd iron law — 无测试不写代码；investigate iron law — 无根因不修复"
+  code-review:
+    next: [qa]
+    iron_law: "verification-before-completion — 声称完成前必须验证"
+  qa:
+    next: [ship]
+  ship:
+    next: [retro]
+  retro:
+    next: [discover]
